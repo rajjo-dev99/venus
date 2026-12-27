@@ -1,0 +1,1 @@
+npx esbuild entry.js --bundle --minify --format=iife --global-name=VenusLua --define:process=undefined --alias:fs=./stub.js --alias:os=./stub.js --alias:path=./stub.js --alias:child_process=./stub.js --alias:readline-sync=./stub.js --alias:tmp=./stub.js --outfile=lua51.js 2>&1 | tail -2

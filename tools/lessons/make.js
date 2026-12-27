@@ -1,0 +1,16 @@
+/* spec -> document -> .tns, run inside Venus by build.py */
+globalThis.makeLesson = async (L, photos) => {
+  const G = Venus, H = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\{(\d):([^}]*)\}/g, '<span data-c="c$1"><b>$2</b></span>'), P = l => l.map(s => `<p>${H(s)}</p>`).join('');
+  const page = (app, state) => { const q = G.newPage(); q.panes = [{ app, state }]; return q; }, note = (title, l, pics) => page('notes', { html: (title ? `<h2><span data-c="c1">${H(title)}</span></h2>` : '') + P(l), boxes: {}, pics: pics || {} }), prob = (name, pages) => ({ id: G.uid(), name, vars: {}, pages });
+  const ph = photos[L.pic], cover = page('notes', { html: `<h2><span data-c="c1">${H(L.title)}</span></h2><p><img data-im="p1"></p><p><b>Grade ${L.g}</b> · ${H(L.unit)}</p>`, boxes: {}, pics: { p1: { src: ph.src, w: L.title.length > 26 || L.unit.length > 32 ? 206 : 230, alt: ph.credit.alt } } });
+  const ask = (type, q, more) => { const s = { ...G.question.blank(), type, prompt: q, set: {}, ...more }; return page('question', s); };
+  const sims = p => { const s = G.sims.list.find(q => q.id === p.id); if (!s) throw new Error('No simulation ' + p.id); const st = G.sims.state(s); for (const [k, v] of Object.entries(p.set)) { const t = st.text; st.text = t.replace(new RegExp(`(\\{key='${k}', name='[^']*', v=)-?[\\d.]+`), (_, a) => a + v); if (t === st.text && !t.includes(`key='${k}'`)) throw new Error(p.id + ' has no slider ' + k); } return page('code', st); };
+  const d = G.newDoc(`Grade ${L.g} - ${L.title}`.replace(/[^\w .-]/g, '')); d.settings.angle = 'deg'; const c = ph.credit;
+  d.problems = [
+    prob('Start', [cover, note('What you will learn', L.goals.map(s => '• ' + s)), ask('text', 'Think first: ' + L.think[0], { key: { t: L.think[1] } })]),
+    prob('Learn', L.learn.map(p => p.k === 's' ? sims(p) : note(p.title, p.p))),
+    prob('Practise', L.ask.map(q => q.type === 'choice' ? ask('choice', q.q, { set: { opts: q.o, multi: false }, key: { pick: [q.a] } }) : q.type === 'match' ? ask('match', q.q, { key: { a: q.a } }) : ask('text', q.q, { key: { t: q.t } }))),
+    prob('Review', [note('Remember', L.sum.map(s => '• ' + s)), ...(l => l.join('').length > 300 ? [note('For the teacher', l.slice(0, 2)), note('For the teacher, continued', l.slice(2))] : [note('For the teacher', l)])([...L.teach, 'Answers to open questions are in each question page under Teacher.']), note('Sources', [`Photo: “${c.title}” by ${c.by}, ${c.lic}, Wikimedia Commons. Cropped and resized.`, 'Text, questions and simulations: written for Venus. Unit names follow the CDC Nepal science and technology textbooks.', 'This lesson supports your textbook and your teacher. It does not replace them.'])])];
+  const r = await G.tns.save(d); let s = ''; for (let i = 0; i < r.bytes.length; i += 30000) s += String.fromCharCode(...r.bytes.subarray(i, i + 30000));
+  return { b64: btoa(s), left: r.left, meta: { id: L.id, g: L.g, unit: L.unit, title: L.title, file: d.name + '.tns', pic: L.pic, alt: c.alt, pages: d.problems.reduce((n, p) => n + p.pages.length, 0), sims: L.learn.filter(p => p.k === 's').map(p => G.sims.list.find(q => q.id === p.id).name), asks: L.ask.length + 1, size: r.bytes.length } };
+};
