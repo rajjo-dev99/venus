@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Venus</title>
+<meta name="claude:search" content="A maths workspace that runs in the browser, in the style of a graphing calculator with computer algebra. People solve equations exactly, do calculus, plot functions, build geometry constructions, fill spreadsheets, chart data, write notes with live maths, set and mark questions, collect readings from Vernier sensors and move files to TI-Nspire calculators. It has a dark basalt frame with sulphur gold, a handheld with NASA’s photo of Venus for a touchpad, and five workspaces: Content, Class, Documents, Review and Portfolio.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Exact algebra, graphs, geometry, spreadsheets, questions, sensors and calculator links for teaching maths and science.">
+<meta name="theme-color" content="#3b2706">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <button id="m-menu" class="mob" type="button" aria-label="Menu"></button>
+    <div id="brand"><img src="img/icon.png" alt="" width="26" height="26"><span>Venus</span></div>
+    <nav id="menubar" aria-label="Main menu"></nav>
+    <button id="docname" type="button" title="Rename document"></button>
+    <button id="m-undo" class="mob" type="button" aria-label="Undo"></button>
+    <button id="m-redo" class="mob" type="button" aria-label="Redo"></button>
+    <button id="m-var" class="mob" type="button" aria-label="Variables"></button>
+    <claude-share></claude-share>
+  </header>
+  <nav id="wsw" aria-label="Workspaces"></nav>
+  <div id="tools" role="toolbar" aria-label="Toolbar"></div>
+  <aside id="side" aria-label="Side panel"><div id="sidetabs"></div><div id="sidebody"></div></aside>
+  <main id="work">
+    <div id="tabrow"><nav id="tabs" aria-label="Pages"></nav><button id="pmenu" class="btn ghost" type="button" aria-label="Page menu"></button></div>
+    <div id="bezel"><div id="hbar"></div><div id="page"></div><div id="os" hidden></div></div>
+    <div id="docs" aria-label="Open documents"></div>
+  </main>
+  <main id="content" hidden></main>
+  <main id="room" hidden></main>
+  <footer id="status"></footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Venus needs JavaScript. Turn it on in your browser settings and reload.</noscript>
+<script src="js/engine-core.js"></script>
+<script src="js/engine-algebra.js"></script>
+<script src="js/engine-functions.js"></script>
+<script src="js/engine-more.js"></script>
+<script src="js/engine-program.js"></script>
+<script src="js/mathedit.js"></script>
+<script src="js/core.js"></script>
+<script src="js/files.js"></script>
+<script src="vendor/godirect.js"></script>
+<script src="js/tns.js"></script>
+<script src="js/tnsdoc.js"></script>
+<script src="js/devices/golink.js"></script>
+<script src="js/devices/nspire.js"></script>
+<script src="js/devices/devices.js"></script>
+<script src="js/devices/practice.js"></script>
+<script src="js/apps/calculator.js"></script>
+<script src="js/apps/graphs.js"></script>
+<script src="js/apps/geometry.js"></script>
+<script src="js/apps/sheet.js"></script>
+<script src="js/apps/stats.js"></script>
+<script src="js/apps/notes.js"></script>
+<script src="js/apps/probe.js"></script>
+<script src="js/apps/question.js"></script>
+<script src="js/apps/graph3.js"></script>
+<script src="js/apps/program.js"></script>
+<script src="js/apps/python.js"></script>
+<script src="js/apps/lua.js"></script>
+<script src="js/sims.js"></script>
+<script src="js/sims-physics.js"></script>
+<script src="js/sims-more.js"></script>
+<script src="js/insert.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/lessons-list.js"></script>
+<script src="js/experiments.js"></script>
+<script src="js/handheld.js"></script>
+<script src="js/os.js"></script>
+<script src="js/present.js"></script>
+<script src="js/content.js"></script>
+<script src="js/classes.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
