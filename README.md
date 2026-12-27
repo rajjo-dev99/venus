@@ -66,15 +66,3 @@ Parts you don't change are written back exactly as they were. Edited Geometry pa
 
 The last six need Playwright and Chrome. `PARITY.md` lists what is verified, partial, blocked and left out.
 
-## Licences
-- `js/devices/nspire.js` is **GPL-3.0-or-later**, because it builds on libnspire and tilibs. If you distribute Venus with it, GPL terms apply. Delete the file and its line in `index.html` to leave calculator links out; everything else keeps working.
-- `vendor/godirect.js` and the knowledge in `js/devices/golink.js` come from Vernier's open projects (BSD-3-Clause).
-- Algebrite (MIT). Skulpt (MIT, with parts under the PSF licence; see `vendor/skulpt/LICENSE.txt`). Instrument Sans and STIX Two Text (SIL Open Font Licence).
-- `img/venus.jpg` and `img/icon.png`: "Venus From Mariner 10", NASA/JPL-Caltech, public domain (https://science.nasa.gov/image-detail/venus-mariner-10-pia23791-fig2-2/), cropped and resized.
-- The `.tns` format follows public notes by nspire-driver and TnsTools (MIT) and Hackspire.
-
-Get legal advice before selling Venus: the `.tns` reader includes a format key that other developers describe as a grey area, and "Venus" is already used for other software, including at least one classroom product and registered US trademarks.
-
-This program was called Luna until December 2026. Files ending in `.luna` still open, and work saved in the browser under that name is copied over on first start.
-
-Venus is independent. It is not made by, or connected with, Texas Instruments or Vernier.
